@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_wina",
-    "title": "Strona główna — Wina",
+    "title": "Strona główna: Wina",
     "fields": [
         {
             "key": "field_wines_show",
@@ -158,5 +158,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784744146
+    "modified": 1797967086
 }

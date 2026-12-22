@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_doswiadczenia",
-    "title": "Strona główna — Doświadczenia",
+    "title": "Strona główna: Doświadczenia",
     "fields": [
         {
             "key": "field_exp_show",
@@ -560,5 +560,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784744113
+    "modified": 1797967086
 }

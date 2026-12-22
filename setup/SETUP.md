@@ -1,9 +1,9 @@
-# Winnica Nowizny — uruchomienie i wdrożenie
+# Winnica Nowizny: uruchomienie i wdrożenie
 
 ## Wymagania lokalne
 
 - Docker Desktop,
-- Node.js 18+,
+- Node.js 20.19+,
 - plik `.env` utworzony na podstawie `.env.example`.
 
 ## Środowisko lokalne

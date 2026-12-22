@@ -47,7 +47,7 @@ function winnica_seo_description(): string {
         }
     }
 
-    return 'Winnica Nowizny — rodzinna winnica i enoturystyka na Pogórzu Rożnowskim.';
+    return 'Winnica Nowizny, rodzinna winnica i enoturystyka na Pogórzu Rożnowskim.';
 }
 
 function winnica_seo_meta_description(): string {

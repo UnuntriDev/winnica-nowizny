@@ -1,5 +1,5 @@
 #!/bin/sh
-# Winnica Nowizny — Seed homepage ACF fields (free ACF, no Flexible Content)
+# Winnica Nowizny: fill the homepage ACF fields
 # Usage: docker compose run --rm wpcli sh /setup/seed-homepage.sh
 
 set -e
@@ -13,7 +13,7 @@ fi
 
 FRONT_ID=$($WP option get page_on_front)
 
-echo "📄 Seeding homepage fields (page ID: $FRONT_ID)..."
+echo "Seeding homepage fields (page ID: $FRONT_ID)..."
 
 # Hero
 $WP post meta update $FRONT_ID hero_show 1
@@ -113,5 +113,4 @@ $WP post meta update $FRONT_ID wizyta_form_subtitle "Dla grup od 8 osób prosimy
 $WP post meta update $FRONT_ID wizyta_show_map 1
 
 echo ""
-echo "✅ Homepage seeded with 9 sections!"
-echo "   Hero → Historia → Doświadczenia → Wina → Piwnica → Galeria → Opinia → Terroir → Wizyta"
+echo "Homepage seeded with 8 sections"

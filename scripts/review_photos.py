@@ -14,8 +14,7 @@ from pillow_heif import register_heif_opener
 
 register_heif_opener()
 
-# Katalog ze zdjeciami zrodlowymi jest prywatny i lezy poza repozytorium, wiec
-# sciezke podaje sie w zmiennej srodowiskowej zamiast wpisywac ja tutaj.
+# The source photos are private and live outside the repository.
 SOURCE = Path(os.environ.get("WINNICA_PHOTO_SOURCE", "")).expanduser()
 if not SOURCE.is_dir():
     raise SystemExit(
