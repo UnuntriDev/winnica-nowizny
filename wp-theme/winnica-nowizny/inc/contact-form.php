@@ -435,6 +435,7 @@ add_filter('manage_winnica_message_posts_columns', function (array $columns): ar
         'title'          => 'Wiadomość',
         'contact_status' => 'Status',
         'contact_data'   => 'Kontakt',
+        'contact_mail'   => 'Powiadomienie',
         'date'           => 'Data',
     ];
 });
@@ -450,6 +451,11 @@ add_action('manage_winnica_message_posts_custom_column', function (string $colum
         if ($phone) {
             echo '<br>' . esc_html($phone);
         }
+    }
+    if ($column === 'contact_mail') {
+        echo get_post_meta($post_id, '_contact_email_sent', true) === '1'
+            ? 'wysłane'
+            : '<strong>niewysłane</strong>';
     }
 }, 10, 2);
 
