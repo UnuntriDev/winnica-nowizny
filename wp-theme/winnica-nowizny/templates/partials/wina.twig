@@ -35,10 +35,8 @@
     {% endfor %}
   </ul>
 
-  {# Sekcja konczyla sie piecioma butelkami i cisza. Pytanie "gdzie to kupic"
-     pada tu samo, wiec odpowiedz stoi w tym samym miejscu, a nie dwie sekcje
-     nizej w godzinach otwarcia. Gwiazdka jest w szablonie, a nie w polu ACF,
-     zeby klient wpisywal sama tresc przypisu. #}
+  {# The asterisk is part of the template, so the ACF field holds only the
+     note. #}
   {% if post.meta('wines_note') %}
     <p class="wines-note reveal">
       <span class="wines-note-mark" aria-hidden="true">*</span>{{ post.meta('wines_note') }}

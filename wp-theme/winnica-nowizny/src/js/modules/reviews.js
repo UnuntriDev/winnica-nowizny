@@ -61,7 +61,7 @@ const setup = (root) => {
   // A hand on the track overrides whatever the arrows were aiming for.
   const release = () => { target = null; };
 
-  // ── Drag ──
+  // Drag
   // Only for mouse and pen. Touch already drags the track natively, and hooking
   // pointer events there would fight the browser's own scrolling.
   const dragSetup = () => {
@@ -113,7 +113,7 @@ const setup = (root) => {
     track.addEventListener('pointercancel', stop);
   };
 
-  // ── Longer reviews ──
+  // Longer reviews
   // Six lines by default, the rest folded away and opened in place. The cut and
   // the ellipsis are line-clamp's; nothing here touches the text node, so a
   // visitor still selects, copies and finds the whole review.
@@ -166,8 +166,7 @@ const setup = (root) => {
       item.label = () => {
         button.textContent = item.open ? 'Zwiń' : 'Czytaj więcej';
         button.setAttribute('aria-expanded', String(item.open));
-        // Sam napis powtarza sie pod kazda kolumna, wiec etykieta niesie autora:
-        // czytnik ekranu wymienia przyciski jeden po drugim, poza kontekstem.
+        // The visible text repeats on every card, so the label names the author.
         button.setAttribute('aria-label', item.open ? `Zwiń opinię, ${name}` : `Czytaj całą opinię, ${name}`);
       };
       item.label();

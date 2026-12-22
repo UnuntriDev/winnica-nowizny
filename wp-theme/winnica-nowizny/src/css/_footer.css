@@ -1,4 +1,4 @@
-/* ── Footer ── */
+/* Footer */
 .site-footer {
   background: var(--c-earth-deep);
   padding: 64px var(--sp-6) 40px;
@@ -108,8 +108,7 @@
   margin: 0;
 }
 
-/* Na waskim ekranie stopka schodzi do kolumny, wiec oba zdania maja wtedy
-   stac po lewej, a nie jedno pod drugim wyrownane do przeciwnych krawedzi. */
+/* The footer is a column here, so both sentences align left. */
 .footer-legal { text-align: right; }
 
 @media (max-width: 768px) {

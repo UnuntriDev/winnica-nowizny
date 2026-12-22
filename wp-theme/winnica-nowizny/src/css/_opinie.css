@@ -1,8 +1,4 @@
-/* ── Opinie gości (Google) ──
-   Ciepły pas między dwiema jasnymi sekcjami. Cala sekcja jest wyrownana do lewej
-   i asymetryczna: tresc po lewej, sterowanie po prawej, zadnego centrowania. */
-/* Dol lzejszy od gory: pod torem stoi juz tylko jednolinijkowy link, wiec
-   osiemdziesiat pikseli oddechu bylo tam nadmiarem. */
+/* Google reviews. */
 .reviews {
   position: relative;
   isolation: isolate;
@@ -29,10 +25,8 @@
   margin: 0 auto;
 }
 
-/* ── Naglowek ──
-   Siatka zamiast stosu: lewa kolumna bierze cala wolna szerokosc, prawa tyle,
-   ile potrzebuja strzalki. align-items: end sadza je na tej samej linii co dol
-   bloku tekstowego, czyli tuz nad krawedzia kart. */
+/* Header: text on the left, arrows on the right, level with the bottom of
+   the text. */
 .reviews-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -41,9 +35,7 @@
   margin-bottom: var(--sp-3);
 }
 
-/* Bez max-width. Jednostka ch liczy sie od fontu tego bloku, czyli 16px, wiec
-   kazda sensownie wygladajaca wartosc lamala tytul zlozony 52 punktami. Tresc
-   naglowka jest krotka z natury, a siatka i tak nie pozwala mu wejsc pod strzalki. */
+/* No max-width: ch follows this block's 16px font, not the 52px title. */
 .reviews-intro { min-width: 0; }
 
 .reviews-summary {
@@ -95,23 +87,19 @@
   height: 17px;
 }
 
-/* ── Strzalki ── */
+/* Arrows */
 .reviews-nav {
   display: flex;
   gap: var(--sp-1);
-  /* Skrzynka przycisku jest znacznie szersza od samego znaku, wiec zlicowanie
-     ramek zostawia strzalke wyraznie wcieta wzgledem krawedzi kart. Przesuniecie
-     w prawo o polowe tego luzu lituje optycznie znak, a nie pudelko. */
+  /* Lines up the arrow glyph, not its button box, with the edge of the
+     cards. */
   margin-right: -20px;
-  /* Blizej opinii: ujemny margines na dole zabiera polowe odstepu, ktory
-     naglowek zostawia nad torem. */
   margin-bottom: calc(-1 * var(--sp-1));
 }
 
 .reviews-nav[hidden] { display: none; }
 
-/* Bez ramki i tla: to nie sa przyciski akcji, tylko przewijanie. Kwadrat 48px
-   zostaje jako obszar dotkniecia, widoczna jest sama strzalka. */
+/* A 48px touch target; only the arrow itself is visible. */
 .reviews-arrow {
   width: 48px;
   height: 48px;
@@ -131,17 +119,13 @@
   color: var(--c-amber-text);
 }
 
-/* Wylaczona strzalka blednie, ale zostaje widoczna. Amber dawal 1,7:1 i znikal
-   z tla, przez co nie bylo wiadomo, ze przycisk w ogole tam jest. Ten sam kolor
-   co aktywna, przygaszony do 2,6:1: rozroznialne na pierwszy rzut oka, a przy
-   nieaktywnym sterowaniu WCAG 1.4.3 nie stawia progu. */
+/* Disabled, but still visible at 2.6:1. */
 .reviews-arrow:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-/* Slowna podpowiedz dla telefonu; tam strzalek nie ma, a wystajaca kolejna karta
-   jest wskazowka wizualna. Na desktopie zbedna, bo sa strzalki. */
+/* Shown on phones, where there are no arrows. */
 .reviews-swipe-hint {
   display: none;
   margin: 0 0 var(--sp-2);
@@ -150,14 +134,12 @@
   letter-spacing: 0.4px;
 }
 
-/* ── Tor ──
-   Sam przewija sie palcem i gladzikiem, scroll-snap ustawia karty na miejsce.
-   Na desktopie tor konczy sie dokladnie tam, gdzie trzecia karta: --edge zostaje
-   zerem, wiec nie ma paska paddingu, w ktorym pokazywalby sie skrawek czwartej. */
+/* The track scrolls natively and scroll-snap places the cards. On desktop
+   --edge is zero, so no part of a fourth card shows. */
 .reviews-track {
   --edge: 0px;
-  /* Odstep miedzy kolumnami trzymany w jednym miejscu, bo szerokosc karty liczy
-     sie z niego, a JS czyta go z computed style, zeby wiedziec o ile przewijac. */
+  /* The card width depends on this gap, and reviews.js reads it from the
+     computed style. */
   --reviews-gap: var(--sp-5);
   list-style: none;
   margin: 0;
@@ -175,19 +157,17 @@
 
 .reviews-track::-webkit-scrollbar { display: none; }
 
-/* Lapka pojawia sie dopiero, gdy JS naprawde podpial przeciaganie. Kursor, ktory
-   obiecuje chwyt, a nic nie robi, jest gorszy niz brak kursora. */
+/* Set by JS once dragging works. */
 .reviews-track.has-drag { cursor: grab; }
 
 .reviews-track.is-dragging {
   cursor: grabbing;
   user-select: none;
-  /* Snap w trakcie gestu szarpie torem pod kursorem; wraca po puszczeniu
-     i dopiero wtedy ustawia karty na miejsce. */
+  /* Snapping during a drag would pull the track away from the cursor. */
   scroll-snap-type: none;
 }
 
-/* Tor przyjmuje fokus klawiatury, bo sie przewija; pierscien musi byc widoczny. */
+/* The track takes keyboard focus because it scrolls. */
 .reviews-track:focus-visible {
   outline: 2px solid var(--c-amber);
   outline-offset: 4px;
@@ -198,9 +178,6 @@
   scroll-snap-align: start;
 }
 
-/* Zadnego pudelka: tlo, ramka dookola i zaokraglone rogi w kazdej z szesciu kart
-   to najszybszy sposob, zeby sekcja wygladala na wygenerowana. Zostaje jedna
-   kreska u gory, jak linia miedzy szpaltami w gazecie. */
 .review-card {
   height: 100%;
   display: flex;
@@ -215,35 +192,27 @@
   margin: 0;
   padding: 0;
   border: none;
-  /* 14px bylo rozmiarem podpisu, nie akapitu. Szesnascie czyta sie w kolumnie
-     szerokiej na trzydziesci kilka znakow zauwazalnie lzej, a interlinia moze
-     przy tym zejsc: przy wiekszym stopniu 1,75 zaczyna rozjezdzac wersy. */
   font-size: var(--fs-base);
   font-style: normal;
   line-height: 1.65;
   color: var(--c-text-body);
 }
 
-/* Cudzyslowy sa dekoracja: <blockquote> juz mowi czytnikowi ekranu, ze to cytat,
-   a w polu ACF ich nie ma, wiec nikt ich przypadkiem nie zdubluje. */
+/* Decorative quotes: <blockquote> already tells screen readers this is a
+   quote. */
 .review-text::before { content: '\201E'; }
 .review-text::after { content: '\201D'; }
 
-/* Skladanie wlacza dopiero JS, bo tylko on doklada przelacznik. Bez skryptu
-   opinie stoja w calosci: karta bedzie wyzsza, ale nikomu nie zniknie tekst,
-   ktorego nie ma jak rozwinac.
-
-   Ciecie i wielokropek robi przegladarka. Skrypt nie rusza tresci wezla, wiec
-   zaznaczenie, kopiowanie i wyszukiwanie w stronie biora cala opinie. */
+/* JS turns the clamp on, because it also adds the button that opens it. The
+   full text stays in the page, so it can be selected and searched. */
 .reviews.has-excerpt .review-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 6;
   line-clamp: 6;
   overflow: hidden;
-  /* Samego line-clamp nie da sie animowac, wiec wysokosc jedzie na max-height,
-     ktora skrypt wylicza na oba konce. overflow zostaje wlaczony takze po
-     rozwinieciu, inaczej tekst wystawalby poza animowane pudelko. */
+  /* line-clamp cannot be animated, so JS animates max-height. overflow stays
+     hidden to keep the text inside the box while it opens. */
   transition: max-height var(--duration-mid) var(--ease-out);
 }
 
@@ -256,14 +225,11 @@
   .reviews.has-excerpt .review-text { transition: none; }
 }
 
-/* Wyglada jak odnosnik, ale to przelacznik stanu tej samej kolumny, wiec zostaje
-   <button>: daje Enter i spacje z klawiatury oraz aria-expanded, czego <a> bez
-   celu nawigacji nie ma jak uczciwie zaniesc. */
+/* Looks like a link, but it toggles state, so it is a <button>. */
 .review-more {
   align-self: flex-start;
-  /* Padding, nie wiekszy stopien pisma: sam napis ma zostac dyskretny, ale cel
-     dotkniecia musi miec 24px z WCAG 2.5.8. Ujemny margines oddaje te wysokosc
-     z powrotem odstepowi nad przyciskiem, zeby karta nie urosla. */
+  /* Padding brings the target to 24px (WCAG 2.5.8); the negative margin
+     gives the space back. */
   margin-top: calc(-1 * var(--sp-2));
   padding: 4px 0;
   font-family: var(--ff-body);
@@ -285,12 +251,8 @@
 
 .review-more[hidden] { display: none; }
 
-/* Kolumny tekstu maja rozna dlugosc, od czterech wersow do szesciu, a po
-   rozwinieciu do dziesieciu. margin-top: auto sciaga podpis na dno karty, wiec
-   szesc szpalt konczy sie rowno mimo nierownej tresci, jak w gazecie. */
-/* Bez text-transform: podpisy z wielka litera w srodku slowa zmienilyby sie w
-   krzyk. Ludzie podpisuja sie tak, jak chca, i to nie jest miejsce na
-   poprawianie im pisowni. */
+/* Pushes the signature to the bottom, so all cards end level. */
+/* No text-transform: names stay as their authors wrote them. */
 .review-author {
   display: flex;
   align-items: baseline;
@@ -316,19 +278,16 @@
   margin: var(--sp-4) 0 0;
 }
 
-/* btn-text jest pisany pod ciemne tla; na kamiennym tle uzywamy ciemniejszego
-   amberu, ktory zachowuje kontrast WCAG AA (5,03:1). */
+/* Darker amber than btn-text, which is meant for dark backgrounds (5.03:1
+   here). */
 .reviews-link { color: var(--c-amber-text); }
 
 .reviews-link:hover { color: var(--c-oak); }
 
-/* Ponizej 1024px trzy karty robia sie za waskie na czytelny akapit, wiec dwie. */
 @media (max-width: 1024px) {
   .review-slide { flex-basis: calc((100% - var(--reviews-gap)) / 2); }
 }
 
-/* Strzalki znikaja razem z myszka: na tej szerokosci steruje sie palcem,
-   a podpowiedz slowna zajmuje ich miejsce. */
 @media (max-width: 900px) {
   .reviews-nav,
   .reviews-nav:not([hidden]) { display: none; }
@@ -337,8 +296,7 @@
   .reviews-swipe-hint { display: block; }
 }
 
-/* Telefon: jedna karta, a tor wraca do wychodzenia poza sekcje. Tutaj skrawek
-   kolejnej karty jest potrzebny, bo to on mowi, ze jest co przesuwac. */
+/* One card per view. Part of the next one shows that the track scrolls. */
 @media (max-width: 768px) {
   .reviews { padding: var(--sp-7) var(--sp-3) var(--sp-6); }
   .reviews-track {
@@ -348,7 +306,7 @@
   .review-slide { flex-basis: min(85%, 320px); }
 }
 
-/* Najmniejsze telefony schodza z paddingiem sekcji do 20px; tor idzie za nim. */
+/* Follows the smaller section padding. */
 @media (max-width: 360px) {
   .reviews-track { --edge: 20px; }
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Default template — fallback for all pages.
+ * Fallback template.
  */
 
 defined('ABSPATH') || exit;

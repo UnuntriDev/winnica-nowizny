@@ -12,10 +12,7 @@ assert.match(homepage, /<main id="main"/, 'homepage should contain the main land
 assert.match(homepage, /class="no-js"/, 'raw HTML should start in the no-js state');
 assert.match(homepage, /assets\/dist\/assets\/main-[^"]+\.js/, 'built JavaScript should be loaded');
 assert.match(homepage, /assets\/dist\/assets\/styles-[^"]+\.css/, 'built CSS should be loaded');
-// Hours used to be withheld from the schema while unconfirmed. They are
-// confirmed now, so the check flips: the structured data has to stay in step
-// with the visible text, and the seasonal entries only mean something if their
-// validity window carries the current year.
+// Seasonal hours only make sense when they are dated to the current year.
 const schemaBlocks = [...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(match => JSON.parse(match[1]));
 const winery = schemaBlocks
@@ -76,7 +73,7 @@ assert.match(
 );
 
 // Exercise the rejected-submission path without creating a message or sending mail.
-// This is the regression test for the former attribute-injection path.
+// Typed values once broke out of the HTML attribute, so check the escaping.
 const hiddenInputs = new Map();
 for (const tag of homepage.match(/<input\b[^>]*>/gi) || []) {
   const name = tag.match(/\bname="([^"]+)"/i)?.[1];

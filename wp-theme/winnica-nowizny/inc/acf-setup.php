@@ -1,6 +1,6 @@
 <?php
 /**
- * ACF configuration — JSON sync only (free ACF, no Options Pages).
+ * ACF configuration: field groups are synced from acf-json.
  */
 
 defined('ABSPATH') || exit;

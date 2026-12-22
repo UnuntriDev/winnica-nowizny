@@ -1,6 +1,6 @@
 <?php
 /**
- * Front page template — renders homepage sections from individual ACF groups.
+ * Front page: one section per ACF group.
  */
 
 defined('ABSPATH') || exit;

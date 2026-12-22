@@ -1,4 +1,4 @@
-/* ── Hero ── */
+/* Hero */
 .hero {
   position: relative;
   height: 100vh;
@@ -50,10 +50,7 @@
   animation: hero-line 1.2s ease-out 0.3s both;
 }
 
-/* Kolor bursztynowy --c-amber-light dawal tu 2,4:1 nad rozjaśnionym niebem,
-   przy wymaganych 4,5:1 dla tekstu ponizej 24px. Kremowy odcien trzyma cieply
-   charakter nadtytulu, a niesie o wiele wiecej luminancji. Sam kolor nie
-   wystarcza, druga polowa naprawy siedzi w kryciu overlaya. */
+/* Cream, because --c-amber-light gives only 2.4:1 over the bright sky. */
 .hero-label {
   font-size: var(--fs-label);
   font-weight: 500;
@@ -115,10 +112,8 @@
   animation: fade-in 1s ease-out 1.8s both;
 }
 
-/* Wskaznik stoi nad doswietlonym pasem pola, a nie nad ciemnym niebem jak reszta
-   hero. Samo podniesienie krycia nie wystarczylo, bo jasny tekst na jasnej trawie
-   gubi sie niezaleznie od alfy; cien niesie kontrast tam, gdzie tlo jest jasne,
-   i znika tam, gdzie i tak jest ciemno. */
+/* This label sits over a bright strip of the field, so a shadow carries the
+   contrast. */
 .scroll-indicator span {
   font-size: var(--fs-xs);
   letter-spacing: 3px;
@@ -158,32 +153,21 @@
   .scroll-indicator-line { animation: none; }
 }
 
-/* ── Hero na desktopie ──
-   Cala korekta siedzi w jednym bloku min-width, bo mobilne hero jest juz
-   dostrojone w _responsive.css i nie chcemy go ruszac. Progiem jest 769px,
-   czyli dokladnie pierwszy piksel nad mobilnym blokiem, wiec oba zakresy sa
-   rozlaczne i kolejnosc importow nie ma tu znaczenia. */
+/* Desktop hero. Starts one pixel above the mobile block in _responsive.css,
+   so the two never overlap. */
 @media (min-width: 769px) {
-  /* Za tekstem lezy niebo o zachodzie, czyli najjasniejszy fragment kadru.
-     Zamiast przyciemniac calosc, dokladamy miekka plame dokladnie pod blokiem
-     tekstowym: kontrast rosnie tam, gdzie stoja litery, a krawedzie zdjecia i
-     linia horyzontu zostaja takie jak byly. */
+  /* Darkens the sky behind the text only and leaves the horizon and the
+     edges of the photo alone. */
   .hero-overlay {
     background:
-      /* Plama pod wskaznikiem "Odkryj". Stoi on nad doswietlonym pasem pola,
-         poza zasiegiem plamy centralnej, i schodzil do 3,67:1. Elipsa jest
-         niska i waska, wiec podnosi kontrast pod samym napisem, nie ruszajac
-         linii horyzontu ani rogow kadru. */
+      /* Behind the "Odkryj" label, which the centre ellipse does not reach. */
       radial-gradient(
         ellipse 38% 18% at 50% 91%,
         rgba(26, 21, 16, 0.54) 0%,
         rgba(26, 21, 16, 0.28) 60%,
         rgba(26, 21, 16, 0) 100%
       ),
-      /* Plama centralna. Krycie podniesione z 0,34 na 0,52, bo przy poprzedniej
-         wartosci nadtytul mial 2,77:1. Elipsa jest jednoczesnie szersza i
-         bardziej miekka w srodkowej strefie, dzieki czemu przyrost rozklada sie
-         na cala kolumne tekstu zamiast tworzyc widoczna obwodke. */
+      /* Behind the text column. 0.52 keeps the small label above 4.5:1. */
       radial-gradient(
         ellipse 72% 58% at 50% 46%,
         rgba(26, 21, 16, 0.52) 0%,
@@ -198,45 +182,31 @@
       );
   }
 
-  /* 72px bylo bezpieczne, ale na szerokim ekranie tytul przestawal dominowac
-     kadr. Dolna granica clamp to dotychczasowe 72px, gorna 82px, czyli +14%.
-     Miedzy nimi rozmiar rosnie z szerokoscia okna, wiec 1280 dostaje ~79px,
-     a od okolo 1560px wartosc sie zatrzymuje i nie ucieka na duzych monitorach. */
+  /* 72px up to 82px, reached at about 1560px. */
   .hero h1 {
     font-size: clamp(4.5rem, 4.2rem + 0.95vw, 5.125rem);
     line-height: 1.06;
     letter-spacing: -1.5px;
   }
 
-  /* Nadtytul miał 11px w kolorze --c-amber-light. Nad fotografia to bylo na
-     granicy czytelnosci, wiec idzie w gore rozmiar, jasnosc i cien. */
   .hero-label {
     font-size: clamp(0.75rem, 0.65rem + 0.16vw, 0.8125rem);
     letter-spacing: 5.5px;
     text-shadow: 0 1px 12px rgba(26, 21, 16, 0.7), 0 0 2px rgba(26, 21, 16, 0.5);
   }
 
-  /* Podtytul przechodzi z --c-text-soft na --c-text-light. Roznica jest
-     niewielka na probce koloru, ale nad zdjeciem decyduje o tym, czy kursywa
-     Cormoranta trzyma sie tla, czy w nie wsiaka. */
   .hero-subtitle {
     font-size: clamp(1.5rem, 1.32rem + 0.5vw, 1.75rem);
     color: var(--c-text-light);
     text-shadow: 0 2px 20px rgba(26, 21, 16, 0.62), 0 1px 3px rgba(26, 21, 16, 0.45);
   }
 
-  /* CTA rosnie razem z typografia, zeby nie wygladalo na doklejone do wiekszego
-     tytulu. Skala jest mniejsza niz przy naglowku, bo przycisk ma pozostac
-     akcentem, a nie drugim bohaterem kadru. */
   .hero-buttons .btn-primary {
     font-size: 0.875rem;
     letter-spacing: 2.6px;
     padding: 18px 44px;
   }
 
-  /* Odstep przed strzalka schodzi z 8px na 5px, a na hover z 12px na 8px.
-     Przy wiekszym stopniu pisma osiem pikseli czytalo sie jak spacja miedzy
-     dwoma osobnymi elementami, zamiast jak jeden link z grotem. */
   .hero-cta-text {
     font-size: 0.9375rem;
     letter-spacing: 1.3px;
@@ -245,9 +215,6 @@
 
   .hero-cta-text:hover { gap: 8px; }
 
-  /* "Odkryj" zostaje, bo niesie realna podpowiedz na ekranie wysokim na cale
-     okno, ale przy 10px i cienkim jasnym kolorze bylo praktycznie niewidoczne.
-     Wiekszy stopien i mocniejszy cien robia z niego czytelna etykiete. */
   .scroll-indicator span {
     font-size: 0.6875rem;
     letter-spacing: 3.4px;
@@ -256,17 +223,8 @@
   }
 }
 
-/* ── Hero na telefonie: kontrast podtytulu ──
-   Podtytul ma tu 19px waga zwykla, wiec obowiazuje prog 4,5:1, a nie 3:1 jak
-   na desktopie, gdzie te same 27,5px licza sie juz jako tekst duzy. Przy
-   dotychczasowym gradiencie schodzil do 2,93:1. Podniesienie stopnia pisma nic
-   by nie dalo, bo 2,93 nie osiaga nawet luzniejszego progu 3:1; brakuje
-   kontrastu, nie wielkosci.
-
-   Selektor jest celowo bardziej szczegolowy niz `.hero-overlay`, bo mobilna
-   regula mieszka w _responsive.css, ktory importuje sie pozniej. Wyzsza
-   specyficznosc wygrywa niezaleznie od kolejnosci i pozwala trzymac cala
-   poprawke kontrastu w jednym pliku. */
+/* Mobile subtitle contrast. At 19px it needs 4.5:1. The selector is more
+   specific than .hero-overlay because _responsive.css is imported later. */
 @media (max-width: 768px) {
   .hero .hero-overlay {
     background:
