@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_opinie",
-    "title": "Strona główna — Opinie gości",
+    "title": "Strona główna: Opinie gości",
     "fields": [
         {
             "key": "field_opinie_show",
@@ -161,7 +161,7 @@
         },
         {
             "key": "field_opinie_1_text",
-            "label": "Opinia 1 — treść",
+            "label": "Opinia 1: treść",
             "name": "opinie_1_text",
             "aria-label": "",
             "type": "textarea",
@@ -189,7 +189,7 @@
         },
         {
             "key": "field_opinie_1_author",
-            "label": "Opinia 1 — autor",
+            "label": "Opinia 1: autor",
             "name": "opinie_1_author",
             "aria-label": "",
             "type": "text",
@@ -217,7 +217,7 @@
         },
         {
             "key": "field_opinie_1_date",
-            "label": "Opinia 1 — kiedy",
+            "label": "Opinia 1: kiedy",
             "name": "opinie_1_date",
             "aria-label": "",
             "type": "text",
@@ -245,7 +245,7 @@
         },
         {
             "key": "field_opinie_2_text",
-            "label": "Opinia 2 — treść",
+            "label": "Opinia 2: treść",
             "name": "opinie_2_text",
             "aria-label": "",
             "type": "textarea",
@@ -273,7 +273,7 @@
         },
         {
             "key": "field_opinie_2_author",
-            "label": "Opinia 2 — autor",
+            "label": "Opinia 2: autor",
             "name": "opinie_2_author",
             "aria-label": "",
             "type": "text",
@@ -301,7 +301,7 @@
         },
         {
             "key": "field_opinie_2_date",
-            "label": "Opinia 2 — kiedy",
+            "label": "Opinia 2: kiedy",
             "name": "opinie_2_date",
             "aria-label": "",
             "type": "text",
@@ -329,7 +329,7 @@
         },
         {
             "key": "field_opinie_3_text",
-            "label": "Opinia 3 — treść",
+            "label": "Opinia 3: treść",
             "name": "opinie_3_text",
             "aria-label": "",
             "type": "textarea",
@@ -357,7 +357,7 @@
         },
         {
             "key": "field_opinie_3_author",
-            "label": "Opinia 3 — autor",
+            "label": "Opinia 3: autor",
             "name": "opinie_3_author",
             "aria-label": "",
             "type": "text",
@@ -385,7 +385,7 @@
         },
         {
             "key": "field_opinie_3_date",
-            "label": "Opinia 3 — kiedy",
+            "label": "Opinia 3: kiedy",
             "name": "opinie_3_date",
             "aria-label": "",
             "type": "text",
@@ -413,7 +413,7 @@
         },
         {
             "key": "field_opinie_4_text",
-            "label": "Opinia 4 — treść",
+            "label": "Opinia 4: treść",
             "name": "opinie_4_text",
             "aria-label": "",
             "type": "textarea",
@@ -441,7 +441,7 @@
         },
         {
             "key": "field_opinie_4_author",
-            "label": "Opinia 4 — autor",
+            "label": "Opinia 4: autor",
             "name": "opinie_4_author",
             "aria-label": "",
             "type": "text",
@@ -469,7 +469,7 @@
         },
         {
             "key": "field_opinie_4_date",
-            "label": "Opinia 4 — kiedy",
+            "label": "Opinia 4: kiedy",
             "name": "opinie_4_date",
             "aria-label": "",
             "type": "text",
@@ -497,7 +497,7 @@
         },
         {
             "key": "field_opinie_5_text",
-            "label": "Opinia 5 — treść",
+            "label": "Opinia 5: treść",
             "name": "opinie_5_text",
             "aria-label": "",
             "type": "textarea",
@@ -525,7 +525,7 @@
         },
         {
             "key": "field_opinie_5_author",
-            "label": "Opinia 5 — autor",
+            "label": "Opinia 5: autor",
             "name": "opinie_5_author",
             "aria-label": "",
             "type": "text",
@@ -553,7 +553,7 @@
         },
         {
             "key": "field_opinie_5_date",
-            "label": "Opinia 5 — kiedy",
+            "label": "Opinia 5: kiedy",
             "name": "opinie_5_date",
             "aria-label": "",
             "type": "text",
@@ -581,7 +581,7 @@
         },
         {
             "key": "field_opinie_6_text",
-            "label": "Opinia 6 — treść",
+            "label": "Opinia 6: treść",
             "name": "opinie_6_text",
             "aria-label": "",
             "type": "textarea",
@@ -609,7 +609,7 @@
         },
         {
             "key": "field_opinie_6_author",
-            "label": "Opinia 6 — autor",
+            "label": "Opinia 6: autor",
             "name": "opinie_6_author",
             "aria-label": "",
             "type": "text",
@@ -637,7 +637,7 @@
         },
         {
             "key": "field_opinie_6_date",
-            "label": "Opinia 6 — kiedy",
+            "label": "Opinia 6: kiedy",
             "name": "opinie_6_date",
             "aria-label": "",
             "type": "text",
@@ -685,5 +685,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1785283201
+    "modified": 1797967086
 }

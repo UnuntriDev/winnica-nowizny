@@ -1,4 +1,4 @@
-/* ── Navigation ── */
+/* Navigation */
 .site-nav {
   position: fixed;
   top: 0;
@@ -14,12 +14,7 @@
 }
 
 /* Readability scrim over the bright hero; fades once a solid bar takes over.
-   Pojedyncze zejscie z 0,5 do zera oddawalo w pasie linkow (26-52px, czyli
-   16-33% wysokosci gradientu) juz tylko okolo 0,38 krycia. Link "Historia"
-   schodzil przez to do 4,08:1 przy progu 4,5:1, a pozostale stały na granicy,
-   wiec kazda zmiana zdjecia hero przesuwala kolejne ponizej normy. Gradient
-   trzyma teraz wysokie krycie przez cala wysokosc paska i dopiero pod nim
-   zanika, przez co dolna krawedz pozostaje rownie miekka jak wczesniej. */
+   It stays dense for the full height of the bar, so every link keeps 4.5:1. */
 .site-nav::before {
   content: '';
   position: absolute;
@@ -117,7 +112,7 @@
   transform: scaleX(1);
 }
 
-/* Subtle outline CTA — distinct but no longer dominant. */
+/* Outline CTA. */
 .nav-links a.nav-cta {
   color: var(--c-amber-light);
   background: transparent;
@@ -171,13 +166,8 @@
 .nav-social-link .social-dot { fill: var(--c-amber-light); stroke: none; }
 .nav-social-link .facebook-icon { fill: var(--c-amber-light); stroke: none; }
 
-/* Na desktopie przycisk wizyty znika z paska: to samo wezwanie stoi w hero, a
-   dwa razy ta sama etykieta na jednym ekranie nie dokladala drugiego wyjscia.
-   W menu mobilnym zostaje, bo tam hero jest juz dawno przewiniete.
-
-   Ikony zostaja tam, gdzie byly, i domykaja pasek przy prawej krawedzi. Ujemny
-   margines byl potrzebny tylko po to, zeby przylegaly do przycisku; bez niego
-   odstep od ostatniego linku menu jest taki sam jak miedzy pozostalymi. */
+/* The hero already shows this button on desktop, so the bar keeps it only in
+   the mobile menu. */
 @media (min-width: 769px) {
   .nav-links a.nav-cta { display: none; }
   .nav-social-links { margin-left: 0; }
@@ -188,7 +178,7 @@
   .nav-links { gap: 20px; letter-spacing: 1.8px; }
 }
 
-/* ── Hamburger ── */
+/* Hamburger */
 .nav-hamburger {
   display: none;
   min-width: 44px;

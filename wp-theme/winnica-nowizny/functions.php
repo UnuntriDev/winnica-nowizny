@@ -1,6 +1,6 @@
 <?php
 /**
- * Winnica Nowizny — functions.php
+ * Theme bootstrap.
  */
 
 defined('ABSPATH') || exit;
@@ -18,40 +18,16 @@ if (is_readable($winnica_autoloader)) {
 }
 unset($winnica_autoloader);
 
-// ── Timber ──
 require_once WINNICA_DIR . '/inc/timber-setup.php';
-
-// ── Theme support & menus ──
 require_once WINNICA_DIR . '/inc/theme-setup.php';
-
-// ── ACF configuration (free ACF — JSON sync) ──
 require_once WINNICA_DIR . '/inc/acf-setup.php';
-
-// ── Customizer (global settings) ──
 require_once WINNICA_DIR . '/inc/customizer.php';
-
-// ── Assets (CSS/JS) ──
 require_once WINNICA_DIR . '/inc/assets.php';
-
-// ── Custom Post Types ──
 require_once WINNICA_DIR . '/inc/cpt-wino.php';
-
-// Canonical redirects for legacy one-page routes
 require_once WINNICA_DIR . '/inc/redirects.php';
-
-// Native contact form and messages stored in wp-admin
 require_once WINNICA_DIR . '/inc/contact-form.php';
-
-// Configurable SMTP transport
 require_once WINNICA_DIR . '/inc/smtp.php';
-
-
-// ── SEO (Schema.org JSON-LD) ──
 require_once WINNICA_DIR . '/inc/seo.php';
-
-// ── Performance ──
 require_once WINNICA_DIR . '/inc/performance.php';
-
-// Security, health checks and uptime endpoint
 require_once WINNICA_DIR . '/inc/security.php';
 require_once WINNICA_DIR . '/inc/monitoring.php';

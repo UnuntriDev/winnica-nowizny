@@ -1,5 +1,4 @@
-/* ── Buttons ──
-   Shared base for every button-like control; variants only set color/border. */
+/* Buttons. Shared base for every button-like control; variants only set color/border. */
 .btn-primary,
 .btn-outline,
 .btn-outline-light,
@@ -61,7 +60,7 @@
   color: var(--c-text-light);
 }
 
-/* Text link with arrow — lightweight tertiary action. */
+/* Text link with an arrow, for tertiary actions. */
 .btn-text {
   font-family: var(--ff-body);
   font-size: var(--fs-body-sm);
@@ -96,7 +95,7 @@
   transform: translateX(2px);
 }
 
-/* ── Section shared ── */
+/* Section shared */
 .section-light {
   padding: var(--section-pad-light) var(--sp-6);
   max-width: var(--max-w);
@@ -141,11 +140,9 @@
 .section-title-dark { color: var(--c-text-light); }
 .section-title-light { color: var(--c-earth-dark); }
 
-/* ── Form elements ── */
-/* Karta stoi na fotografii, a nie na jednolitym tle sekcji. Przy tle 0,1 alfa
-   zdjecie przebijalo przez pola formularza i ich krawedzie gubily sie w
-   galeziach; formularz jest jedynym miejscem na stronie, gdzie ktos ma cos
-   wpisac, wiec ma byc czytelny niezaleznie od tego, co jest pod spodem. */
+/* Form elements */
+/* The card sits on a photo, so the background has to be dense enough to keep
+   the field borders visible. */
 .form-container {
   background: rgba(26, 21, 16, 0.9);
   padding: var(--sp-6);
@@ -160,16 +157,9 @@
   }
 }
 
-/* Tytul ma zostac w jednej linii. "Rezerwacja wizyty grupowej" zajmuje 11,06px
-   szerokosci na kazdy 1px stopnia pisma, a kontener na telefonie daje szerokosc
-   okna mniej 98px, wiec stopien musi zejsc ponizej jednej jedenastej szerokosci
-   okna. Stad srodkowy czlon: pokrywa to z zapasem okolo 5%, a gorna granica
-   trzyma desktop dokladnie na --fs-2xl, bo powyzej 462px okna miejsca juz nie
-   brakuje. Dolna granica pilnuje, zeby na bardzo waskich ekranach tytul nie
-   zrobil sie drobniejszy od tekstu pod nim.
-
-   Celowo bez white-space: nowrap. Gdyby klient wpisal kiedys dluzszy tytul,
-   zawinie sie on na drugi wers zamiast wyjechac poza karte. */
+/* Keeps the title on one line: it needs about 11px of width per 1px of font
+   size, and the card on a phone is the window minus 98px. No nowrap, so a
+   longer title still wraps. */
 .form-title {
   margin: 0 0 8px;
   font-family: var(--ff-display);
@@ -207,9 +197,8 @@
   margin-bottom: var(--sp-1);
 }
 
-/* Tlo pola jest ciemniejsze od karty, zeby granica byla widoczna takze wtedy,
-   gdy ktos ma przygaszony ekran. Krawedz na 0,5 alfa daje 3,1:1 wzgledem
-   wnetrza pola, czyli minimum WCAG dla elementow interfejsu. */
+/* Darker than the card, with a border at 3.1:1, above the WCAG minimum of
+   3:1 for controls. */
 .form-input {
   height: 48px;
   background: rgba(12, 9, 6, 0.75);

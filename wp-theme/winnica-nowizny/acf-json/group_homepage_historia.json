@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_historia",
-    "title": "Strona główna — Historia",
+    "title": "Strona główna: Historia",
     "fields": [
         {
             "key": "field_hist_show",
@@ -223,7 +223,7 @@
         },
         {
             "key": "field_hist_stat1_num",
-            "label": "Statystyka 1 — liczba",
+            "label": "Statystyka 1: liczba",
             "name": "historia_stat_1_number",
             "aria-label": "",
             "type": "text",
@@ -251,7 +251,7 @@
         },
         {
             "key": "field_hist_stat1_label",
-            "label": "Statystyka 1 — opis",
+            "label": "Statystyka 1: opis",
             "name": "historia_stat_1_label",
             "aria-label": "",
             "type": "text",
@@ -279,7 +279,7 @@
         },
         {
             "key": "field_hist_stat2_num",
-            "label": "Statystyka 2 — liczba",
+            "label": "Statystyka 2: liczba",
             "name": "historia_stat_2_number",
             "aria-label": "",
             "type": "text",
@@ -307,7 +307,7 @@
         },
         {
             "key": "field_hist_stat2_label",
-            "label": "Statystyka 2 — opis",
+            "label": "Statystyka 2: opis",
             "name": "historia_stat_2_label",
             "aria-label": "",
             "type": "text",
@@ -335,7 +335,7 @@
         },
         {
             "key": "field_hist_stat3_num",
-            "label": "Statystyka 3 — liczba",
+            "label": "Statystyka 3: liczba",
             "name": "historia_stat_3_number",
             "aria-label": "",
             "type": "text",
@@ -363,7 +363,7 @@
         },
         {
             "key": "field_hist_stat3_label",
-            "label": "Statystyka 3 — opis",
+            "label": "Statystyka 3: opis",
             "name": "historia_stat_3_label",
             "aria-label": "",
             "type": "text",
@@ -411,5 +411,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784802000
+    "modified": 1797967086
 }

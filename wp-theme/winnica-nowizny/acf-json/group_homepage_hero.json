@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_hero",
-    "title": "Strona główna — Hero",
+    "title": "Strona główna: Hero",
     "fields": [
         {
             "key": "field_hero_show",
@@ -141,7 +141,7 @@
         },
         {
             "key": "field_hero_cta1_text",
-            "label": "Przycisk główny — tekst",
+            "label": "Przycisk główny: tekst",
             "name": "hero_cta_primary_text",
             "aria-label": "",
             "type": "text",
@@ -169,7 +169,7 @@
         },
         {
             "key": "field_hero_cta1_url",
-            "label": "Przycisk główny — URL",
+            "label": "Przycisk główny: URL",
             "name": "hero_cta_primary_url",
             "aria-label": "",
             "type": "url",
@@ -194,7 +194,7 @@
         },
         {
             "key": "field_hero_cta2_text",
-            "label": "Przycisk dodatkowy — tekst",
+            "label": "Przycisk dodatkowy: tekst",
             "name": "hero_cta_secondary_text",
             "aria-label": "",
             "type": "text",
@@ -222,7 +222,7 @@
         },
         {
             "key": "field_hero_cta2_url",
-            "label": "Przycisk dodatkowy — URL",
+            "label": "Przycisk dodatkowy: URL",
             "name": "hero_cta_secondary_url",
             "aria-label": "",
             "type": "url",
@@ -267,5 +267,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1785520042
+    "modified": 1797967086
 }

@@ -159,9 +159,7 @@ function winnica_page_cache_allowed(): bool
 }
 
 /**
- * The cache header is a debugging aid for us, not information visitors need.
- * On production it stays off; everywhere else it is what lets the smoke tests
- * and a manual curl tell a warm response from a cold one.
+ * Shows outside production whether a response came from the cache.
  */
 function winnica_page_cache_header(string $state): void
 {
@@ -215,19 +213,9 @@ function winnica_flush_page_cache(): void
 /**
  * Whether a save actually changes what the front page renders.
  *
- * A cold render costs ~1.9s against ~0.6s warm, and that bill lands on whoever
- * visits next. Before this guard every contact form submission sent it: the
- * form stores the message with wp_insert_post(), save_post fired, the cache
- * went. A visitor's message does not appear anywhere on the public page.
- *
- * Revisions and autosaves are snapshots of a post whose real save fires this
- * hook again a moment later, and an auto-draft is a row WordPress created for
- * an editor screen nobody has saved yet.
- *
- * What is left is the short list of types the front page reads: its own page
- * with the ACF fields, the wines, and the images those point at. Menu changes
- * arrive through wp_update_nav_menu instead, once per menu rather than once
- * per item.
+ * The front page reads its own fields, the wines and their images. A contact
+ * message is a post too, but it must not flush the cache: it never appears on
+ * the public site, and the next visitor would wait for a cold render.
  */
 function winnica_save_affects_front_page(int $post_id, WP_Post $post): bool
 {
@@ -249,9 +237,7 @@ add_action('save_post', function (int $post_id, WP_Post $post): void {
 }, 10, 2);
 add_action('customize_save_after', 'winnica_flush_page_cache');
 add_action('switch_theme', 'winnica_flush_page_cache');
-// The nav renders a real menu (Timber::get_menu('primary')), so a menu edit changes
-// the cached HTML. Terms stay unhooked: rodzaj-wina is registered but nothing
-// in the templates prints it.
+// The nav renders the primary menu, so a menu edit changes the cached HTML.
 add_action('wp_update_nav_menu', 'winnica_flush_page_cache');
 
 add_filter('big_image_size_threshold', function () {

@@ -3,8 +3,6 @@ export function initReveal() {
     return;
   }
 
-  // const, nie var: callback wykonuje sie dopiero po przypisaniu, wiec
-  // odwolanie do observer w jego wnetrzu jest bezpieczne.
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {

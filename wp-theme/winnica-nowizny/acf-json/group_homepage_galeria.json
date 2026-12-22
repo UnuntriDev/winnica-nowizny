@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_galeria",
-    "title": "Strona główna — Galeria",
+    "title": "Strona główna: Galeria",
     "fields": [
         {
             "key": "field_gal_show",
@@ -80,7 +80,7 @@
         },
         {
             "key": "field_gal_img1",
-            "label": "Zdjęcie 1 (wysokie — 2 rzędy)",
+            "label": "Zdjęcie 1 (wysokie, 2 rzędy)",
             "name": "galeria_img_1",
             "aria-label": "",
             "type": "image",
@@ -113,7 +113,7 @@
         },
         {
             "key": "field_gal_img2",
-            "label": "Zdjęcie 2 (szerokie — 2 kolumny)",
+            "label": "Zdjęcie 2 (szerokie, 2 kolumny)",
             "name": "galeria_img_2",
             "aria-label": "",
             "type": "image",
@@ -245,7 +245,7 @@
         },
         {
             "key": "field_gal_img6",
-            "label": "Zdjęcie 6 (szerokie — 2 kolumny)",
+            "label": "Zdjęcie 6 (szerokie, 2 kolumny)",
             "name": "galeria_img_6",
             "aria-label": "",
             "type": "image",
@@ -298,5 +298,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784744117
+    "modified": 1797967086
 }

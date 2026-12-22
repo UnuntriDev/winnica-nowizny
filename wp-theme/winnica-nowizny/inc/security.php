@@ -191,13 +191,8 @@ add_action('send_headers', function (): void {
 });
 
 /**
- * The one ACF field wp_kses_post cannot handle: the map iframe. It used to
- * reach the page through a bare | raw, which meant any account that can edit
- * the front page could store a script there. This keeps the field usable while
- * allowing only what the field exists to hold.
- *
- * There was a second one here, winnica_kses_svg(), for the inline icons in the
- * terroir section. The section is gone and so is its last caller.
+ * wp_kses_post() drops iframes, so the map field needs its own filter. It allows
+ * a Google Maps embed and nothing else.
  */
 function winnica_kses_map_embed(string $html): string
 {

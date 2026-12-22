@@ -30,19 +30,6 @@ add_action('init', function () {
         'supports'            => ['title', 'editor', 'thumbnail', 'excerpt'],
         'show_in_rest'        => false,
     ]);
-
-    register_taxonomy('rodzaj-wina', 'wino', [
-        'labels' => [
-            'name'          => 'Rodzaje win',
-            'singular_name' => 'Rodzaj wina',
-            'add_new_item'  => 'Dodaj rodzaj',
-        ],
-        'public'       => false,
-        'show_ui'      => true,
-        'hierarchical' => true,
-        'rewrite'      => false,
-        'show_in_rest' => false,
-    ]);
 });
 
 add_action('template_redirect', function () {

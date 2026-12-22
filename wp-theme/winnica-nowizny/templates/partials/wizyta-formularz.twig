@@ -1,5 +1,5 @@
-{# Formularz rezerwacji. Wydzielony z wizyta.twig, bo obie galezie sekcji, ta
-   z danymi kontaktowymi i ta bez nich, wstawiaja go w innym miejscu siatki. #}
+{# Reservation form. A separate file because both branches of wizyta.twig use
+   it. #}
 <div class="visit-form reveal reveal-delay-2">
   <div class="form-container">
     <h3 class="form-title">{{ post.meta('wizyta_form_title') | default('Rezerwacja dla grup') }}</h3>
@@ -111,14 +111,13 @@
       <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="contact-date">Preferowana data wizyty</label>
-          {# Zwykly text, nie type="date": natywny picker rysuje sie w jezyku
-             przegladarki, wiec na polskiej stronie potrafi pokazac 08/15/2026.
-             Kalendarz dokleja datepicker.js, a bez JS wystarczy wpisac date. #}
+          {# Text, not type="date": the native picker follows the browser
+             language and can show 08/15/2026. datepicker.js adds the
+             calendar. #}
           <div class="datepicker" data-datepicker>
             <input class="form-input" id="contact-date" name="contact_date" type="text" value="{{ old.date | default('') }}" placeholder="DD.MM.RRRR" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="contact-date-format{% if 'date' in errs %} contact-date-error{% endif %}"{% if 'date' in errs %} aria-invalid="true"{% endif %}>
           </div>
-          {# Placeholder niesie format dla patrzacych, ale znika po pierwszym
-             znaku i czytniki ekranu go nie ogłaszają; ten opis zostaje. #}
+          {# Screen readers do not announce the placeholder. #}
           <span class="sr-only" id="contact-date-format">Format daty: dzień, miesiąc, rok, na przykład 15.08.2026</span>
           {% if 'date' in errs %}<span class="form-field-error" id="contact-date-error">{{ error_messages.date }}</span>{% endif %}
         </div>

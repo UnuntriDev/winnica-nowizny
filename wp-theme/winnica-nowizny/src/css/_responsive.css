@@ -11,21 +11,16 @@
   .historia-visual { padding-left: var(--sp-2); }
 
   .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
-  /* Zdjecie po prawej, tekst po lewej. Kolejnosc w HTML zostaje ta sama, bo
-     zdjecie ma opis alternatywny i czytnik ekranu ma je uslyszec przed nazwa
-     doswiadczenia tak samo jak na desktopie; przestawiamy same kolumny. */
+  /* Image on the right. Only the columns swap; the HTML order stays the same
+     for screen readers. */
   .exp-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 150px;
     align-items: stretch;
   }
   .exp-card-body { grid-area: 1 / 1; padding: var(--sp-3); }
-  /* max-width dlatego, ze przy align-items: stretch zdjecie dostaje wysokosc
-     wiersza, a aspect-ratio dolicza sobie do niej szerokosc. Gdy tekst jest
-     wyzszy niz cztery trzecie kolumny, wychodzi z niej: na 375px bylo to 134px
-     w kolumnie 120px. Wczesniej nadmiar chowal sie pod tekstem po prawej, po
-     zamianie kolumn wystawalby poza karte i obcinalby go overflow. Sama proporcja
-     zostaje, bo trzyma zdjecia w pionie i wyznacza minimalna wysokosc karty. */
+  /* With align-items: stretch, aspect-ratio can make the image wider than
+     its column when the text is tall. */
   .exp-card-image { grid-area: 1 / 2; aspect-ratio: 3 / 4; max-width: 100%; }
 
   .cellar-inner { padding: 88px var(--sp-6); gap: var(--sp-5); }
@@ -83,8 +78,7 @@
   .nav-links.open { display: flex; }
   .nav-hamburger { display: flex; z-index: var(--z-nav-toggle); }
 
-  /* Mobilny blok hero jest przesuwany jako jedna kompozycja. Dzięki temu rytm
-     między etykietą, tytułem, podtytułem i CTA pozostaje przewidywalny. */
+  /* Moves the whole hero block, so the spacing inside it stays the same. */
   .hero-content {
     width: 100%;
     padding-inline: 20px;
@@ -135,11 +129,7 @@
   }
   .hero-buttons .btn-text { font-size: var(--fs-body-sm); }
 
-  /* Strzalka "Odkryj" znika razem z myszka. Hero ma wysokosc calego okna, a pasek
-     kontaktowy lezy przyklejony do jego dolu i zakrywal 24 z 58 pikseli wskaznika.
-     Na ekranie dotykowym podpowiedz "przewin" i tak niesie mniej niz na desktopie,
-     wiec zamiast ja przesuwac w ciasne miejsce nad paskiem, po prostu jej tu nie
-     ma. Przy okazji milknie animacja, ktora chodzila w petli bez konca. */
+  /* The contact bar would cover this label. */
   .scroll-indicator { display: none; }
 
   .section-light { padding: var(--sp-7) var(--sp-3); }
@@ -172,7 +162,6 @@
   .historia .stat-label { font-size: var(--fs-label); letter-spacing: 0.75px; }
 
   .exp-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
-  /* Uklad kolumn dziedziczy sie z bloku 1024px, tu zmienia sie sama szerokosc. */
   .exp-card { grid-template-columns: minmax(0, 1fr) 120px; }
   .exp-card h3 { margin: 0 0 6px; }
   .wines-header { flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin-bottom: var(--sp-4); }
@@ -322,9 +311,8 @@
   .mobile-contact-bar a { font-size: var(--fs-label); letter-spacing: 0.4px; }
 }
 
-/* Telefony obrocone poziomo nie powinny dziedziczyc 700 px minimalnej
-   wysokosci z wersji portretowej. Kompozycja nadal ma co najmniej jeden ekran,
-   ale moze urosnac, gdy systemowe powiekszenie tekstu tego wymaga. */
+/* Landscape phones do not inherit the 700px portrait minimum. The hero can
+   still grow when the text is enlarged. */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 932px) {
   .hero {
     height: auto;

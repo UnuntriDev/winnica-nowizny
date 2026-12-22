@@ -1,5 +1,5 @@
-/* ── Historia ── */
-/* Content-dominant split — text leads, portrait sits as a narrower accent. */
+/* Historia */
+/* Text leads, the portrait is narrower. */
 .historia-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -126,7 +126,7 @@
   object-fit: cover;
 }
 
-/* ── Experience Cards ── */
+/* Experience Cards */
 .section-heading { margin-bottom: var(--sp-7); }
 
 .exp-grid {
@@ -208,7 +208,7 @@
   margin: 0;
 }
 
-/* ── Wines ── */
+/* Wines */
 .wines-header {
   display: flex;
   justify-content: space-between;
@@ -216,9 +216,8 @@
   margin-bottom: var(--sp-2);
 }
 
-/* ── Wina — collection grid ──
-   Cut-out bottles (transparent WebP) on a soft glow. All wines shown at once:
-   five across on desktop, reflowing to fewer columns on smaller screens. */
+/* Cut-out bottles on a soft glow: five across on desktop, fewer on smaller
+   screens. */
 .wines-grid {
   list-style: none;
   margin: 0;
@@ -351,9 +350,8 @@
   text-transform: uppercase;
 }
 
-/* Przypis, nie akapit: mniejszy stopien i przygaszony kolor odrozniaja go od
-   opisow win nad nim. Gwiazdka wisi w lewym marginesie, zeby pierwsza litera
-   tekstu stala w jednej linii z lewa krawedzia siatki butelek. */
+/* The asterisk hangs in the margin, so the text lines up with the bottle
+   grid. */
 .wines-note {
   margin: var(--sp-5) 0 0;
   font-size: var(--fs-body-sm);
@@ -411,7 +409,7 @@
   .wine-slide:hover .wine-bottle-img { transition: none; }
 }
 
-/* ── Cellar ── */
+/* Cellar */
 .cellar {
   position: relative;
   padding: 0;
@@ -434,7 +432,7 @@
   margin: 0 auto;
   padding: var(--section-pad-dark) var(--sp-6);
   display: grid;
-  /* Image-dominant split — mirrors historia's ratio in reverse for rhythm. */
+  /* The image leads here, the reverse of the history section. */
   grid-template-columns: 1.2fr 0.8fr;
   gap: var(--sp-8);
   align-items: center;
@@ -482,7 +480,7 @@
 
 .cellar p:last-of-type { margin-bottom: var(--sp-4); }
 
-/* ── Gallery ── */
+/* Gallery */
 .gallery-grid {
   display: grid;
   width: 100%;
@@ -538,22 +536,12 @@
   .gallery-item--interactive:hover::after { opacity: 1; }
 }
 
-/* Sekcja opinii ma wlasny plik: src/css/_opinie.css */
-
-/* ── Terroir ── */
-
-
-
-
-
-/* ── Visit / Contact ── */
-/* Kolejnosc w HTML idzie za jedna kolumna: naglowek, kontakt, formularz, mapa.
-   Dwie kolumny na desktopie skladaja te bloki z powrotem jawnym umiejscowieniem,
-   wiec obraz nie rozjezdza sie z kolejnoscia fokusu na wezszych ekranach. */
+/* Visit / Contact */
+/* The HTML follows the one-column order. Desktop places the blocks
+   explicitly, so focus order matches on narrow screens. */
 .visit-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* Wiersz waski jak dawny margines pod naglowkiem, kolumny szerokie jak dotad. */
   gap: var(--sp-6) var(--sp-8);
   align-items: stretch;
 }
@@ -579,8 +567,7 @@
   flex-direction: column;
 }
 
-/* Dotyczy juz tylko naglowka z galezi bez danych kontaktowych, ktory stoi nad
-   siatka. Ten w siatce odstep bierze z row-gap. */
+/* Only for the header above the grid, when there are no contact details. */
 .visit-header { margin-bottom: var(--sp-8); }
 
 .visit-grid-form-only {

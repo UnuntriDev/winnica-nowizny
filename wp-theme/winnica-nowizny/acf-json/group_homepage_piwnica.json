@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_piwnica",
-    "title": "Strona główna — Piwnica 1891",
+    "title": "Strona główna: Piwnica 1891",
     "fields": [
         {
             "key": "field_cellar_show",
@@ -169,7 +169,7 @@
         },
         {
             "key": "field_cellar_cta_text",
-            "label": "Przycisk — tekst",
+            "label": "Przycisk: tekst",
             "name": "cellar_cta_text",
             "aria-label": "",
             "type": "text",
@@ -197,7 +197,7 @@
         },
         {
             "key": "field_cellar_cta_url",
-            "label": "Przycisk — URL",
+            "label": "Przycisk: URL",
             "name": "cellar_cta_url",
             "aria-label": "",
             "type": "url",
@@ -242,5 +242,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784744136
+    "modified": 1797967086
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * WordPress Customizer — global settings (replaces ACF PRO Options Pages).
+ * Customizer settings used across the site.
  */
 
 defined('ABSPATH') || exit;
@@ -21,13 +21,13 @@ function winnica_default_geo_coordinates(): array {
 
 add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
 
-    // ── Panel: Winnica ──
+    // Panel: Winnica
     $wp_customize->add_panel('winnica_panel', [
         'title'    => 'Winnica Nowizny',
         'priority' => 30,
     ]);
 
-    // ── Section: Kontakt ──
+    // Section: Kontakt
     $wp_customize->add_section('winnica_contact', [
         'title' => 'Dane kontaktowe',
         'panel' => 'winnica_panel',
@@ -59,12 +59,10 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
     $wp_customize->add_setting('winnica_gps_lng', ['default' => $geo_defaults['longitude'], 'sanitize_callback' => 'sanitize_text_field']);
     $wp_customize->add_control('winnica_gps_lng', ['label' => 'GPS Longitude', 'section' => 'winnica_contact', 'type' => 'text']);
 
-    // Godzin otwarcia tu nie ma celowo: widoczne godziny edytuje się na stronie
-    // głównej (grupa Wizyta, pole "Godziny otwarcia"), a ich wersję dla Google
-    // trzyma inc/seo.php, bo sezonowego grafiku nie da się zapisać w jednym polu
-    // tekstowym.
+    // Opening hours are not here: the visible text is an ACF field on the front
+    // page, and the version for Google is in inc/seo.php.
 
-    // ── Section: Social Media ──
+    // Section: Social Media
     $wp_customize->add_section('winnica_social', [
         'title' => 'Social Media',
         'panel' => 'winnica_panel',
@@ -86,7 +84,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
         $wp_customize->add_control($id, ['label' => $label, 'section' => 'winnica_social', 'type' => 'url']);
     }
 
-    // ── Section: Stopka ──
+    // Section: Stopka
     $wp_customize->add_section('winnica_footer', [
         'title' => 'Stopka',
         'panel' => 'winnica_panel',

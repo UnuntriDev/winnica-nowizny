@@ -1,6 +1,6 @@
 {
     "key": "group_homepage_wizyta",
-    "title": "Strona główna — Wizyta \/ Kontakt",
+    "title": "Strona główna: Wizyta \/ Kontakt",
     "fields": [
         {
             "key": "field_visit_show",
@@ -458,5 +458,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784744151
+    "modified": 1797967086
 }

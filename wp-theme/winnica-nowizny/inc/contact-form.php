@@ -14,18 +14,9 @@ const WINNICA_MESSAGE_STATUSES = [
 ];
 
 /**
- * Two ceilings, because they answer two different questions.
- *
- * The submission limit is the strict one. Four accepted reservations a quarter
- * is already more than a real visitor sends, and it counts only what passed
- * validation, so nobody locks themselves out while fixing their own typo.
- *
- * The request limit is the flood guard and counts every hit on the handler
- * whatever the outcome. A rejected submission is not free: it stores the typed
- * values in a ten-minute transient so the visitor gets the form back filled in.
- * With the strict limit alone that path was unbounded, and the pre-deployment
- * review reproduced it: five invalid posts against a limit of four all went
- * through and left ten rows in wp_options.
+ * Limits per visitor and 15 minutes. The first counts accepted messages, so
+ * fixing a typo does not use it up. The second counts every request, because a
+ * rejected one also stores the typed values in a transient.
  */
 const WINNICA_CONTACT_MAX_SUBMISSIONS = 4;
 const WINNICA_CONTACT_MAX_REQUESTS    = 20;
@@ -344,7 +335,7 @@ function winnica_handle_contact_form(): void
     $message_id = wp_insert_post([
         'post_type'    => 'winnica_message',
         'post_status'  => 'private',
-        'post_title'   => sprintf('%s — %s', $topic_label, $name),
+        'post_title'   => sprintf('%s - %s', $topic_label, $name),
         'post_content' => $content,
     ], true);
 
@@ -366,7 +357,7 @@ function winnica_handle_contact_form(): void
     if ($recipient) {
         $sent = wp_mail(
             $recipient,
-            sprintf('[Winnica Nowizny] %s — %s', $topic_label, $name),
+            sprintf('[Winnica Nowizny] %s - %s', $topic_label, $name),
             $content,
             [
                 'Content-Type: text/plain; charset=UTF-8',
@@ -523,7 +514,7 @@ add_action('wp_dashboard_setup', function (): void {
         return;
     }
 
-    wp_add_dashboard_widget('winnica_messages_widget', 'Winnica — wiadomości i rezerwacje', function (): void {
+    wp_add_dashboard_widget('winnica_messages_widget', 'Winnica: wiadomości i rezerwacje', function (): void {
         if (!current_user_can('edit_winnica_messages')) {
             return;
         }

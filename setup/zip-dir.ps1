@@ -1,13 +1,7 @@
-# Pakuje katalog do ZIP-a z separatorem "/" w nazwach wpisow.
+# Packs a directory into a ZIP with "/" as the path separator.
 #
-# Compress-Archive w Windows PowerShell 5.1 zapisuje separatory jako "\", co
-# lamie specyfikacje ZIP (APPNOTE 4.4.17 wymaga ukosnika). Windows rozpakuje
-# takie archiwum poprawnie, ale unzip na Linuksie potraktuje backslash jako
-# czesc nazwy pliku i zamiast drzewa katalogow wysypie do jednego folderu
-# pliki nazwane "winnica-nowizny\inc\seo.php". Na serwerze konczy sie to
-# motywem, ktorego WordPress nie widzi.
-#
-# Dlatego wpisy tworzymy recznie, zamiast ufac Compress-Archive.
+# Compress-Archive in Windows PowerShell 5.1 writes "\", which unzip on Linux
+# treats as part of the file name, so the theme arrives without its folders.
 
 param(
     [Parameter(Mandatory = $true)][string]$SourceDir,
@@ -30,14 +24,13 @@ $archive = [System.IO.Compression.ZipFile]::Open($DestinationZip, 'Create')
 try {
     $files = Get-ChildItem -LiteralPath $source -Recurse -File -Force
     foreach ($file in $files) {
-        # Sciezka wzgledem katalogu nadrzednego, zeby w archiwum zostal jeden
-        # katalog glowny, a nie luzne pliki.
+        # Relative to the parent, so the archive holds one top-level folder.
         $relative = $file.FullName.Substring($source.Length).TrimStart('\')
         $entryName = "$rootName/" + ($relative -replace '\\', '/')
         [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
             $archive, $file.FullName, $entryName, 'Optimal') | Out-Null
     }
-    Write-Output "spakowano wpisow: $($files.Count)"
+    Write-Output "Packed files: $($files.Count)"
 }
 finally {
     $archive.Dispose()
