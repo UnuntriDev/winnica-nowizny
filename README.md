@@ -62,7 +62,9 @@ zahashowanym adresie IP: cztery przyjęte zgłoszenia na kwadrans oraz dwadzieś
 żądań na kwadrans niezależnie od tego, czy przeszły walidację. Ten drugi jest
 po to, żeby odrzucone zgłoszenia, które też zapisują transient, nie były darmowe.
 Wiadomości zapisują się jako wpisy, a wysyłka idzie przez SMTP skonfigurowany
-zmiennymi środowiskowymi. Po udanej wysyłce skrypt usuwa `?contact=success` z
+zmiennymi środowiskowymi. Nieudana wysyłka pokazuje się w panelu jako
+ostrzeżenie. Jeśli strona była otwarta zbyt długo, formularz wraca z zachowaną
+treścią. Po 12 miesiącach wiadomości trafiają do kosza. Po udanej wysyłce skrypt usuwa `?contact=success` z
 adresu, żeby odświeżenie strony nie pokazywało potwierdzenia po raz drugi.
 
 **Pasek kontaktowy na telefonie.** Poniżej 768 px, po przewinięciu hero, z dołu
@@ -92,7 +94,7 @@ około 6 kB, a CSS około 10 kB po kompresji. Zmierzone lokalnie: LCP 1,1 s i CL
 równe 0 na profilu desktopowym, LCP 3,2 s na profilu mobilnym z dławieniem
 sieci i procesora.
 
-**Bezpieczeństwo.** Ukryta wersja WordPressa, ogólny komunikat błędu logowania,
+**Bezpieczeństwo.** Ukryta wersja WordPressa i loginy użytkowników, ogólny komunikat błędu logowania,
 limit prób logowania, wyłączony XML-RPC. Adres klienta bierze się z nagłówków
 przekierowań tylko wtedy, gdy żądanie przyszło z zakresu wpisanego w
 `WINNICA_TRUSTED_PROXY_CIDRS`, więc limitów nie da się obejść podrobionym
@@ -101,7 +103,8 @@ przekierowań tylko wtedy, gdy żądanie przyszło z zakresu wpisanego w
 
 **Monitoring.** Endpoint `/wp-json/winnica/v1/health` zwraca 200 albo 503 razem z
 lakonicznym statusem. Korzysta z niego healthcheck kontenera i workflow w
-`.github/workflows`, na razie wyłączony z harmonogramu do czasu wdrożenia.
+`.github/workflows`, uruchamiany co 15 minut. GitHub wyłącza takie zadania po 60
+dniach bez zmian w repozytorium, więc workflow trzeba wtedy włączyć ponownie.
 
 ## Dostępność
 

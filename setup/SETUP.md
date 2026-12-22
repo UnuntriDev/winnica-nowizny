@@ -153,9 +153,11 @@ serwerze i na tym hostingu nie ma zastosowania.
 Sprawdź w panelu, czy odtworzenie kopii faktycznie działa, **zanim** będzie
 potrzebne. Backup nieprzetestowany to założenie, nie zabezpieczenie.
 
-Workflow `.github/workflows/uptime.yml` sprawdza publiczny endpoint zdrowia i jest
-wyłączony z harmonogramu. Włącz go po wdrożeniu albo skasuj i polegaj na
-monitoringu hostingu; nierozstrzygnięty zostawia fałszywe poczucie nadzoru.
+Workflow `.github/workflows/uptime.yml` sprawdza publiczny endpoint zdrowia co 15
+minut. GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium,
+a ta strona zmienia się rzadziej. Włącza się go poleceniem `gh workflow enable
+uptime.yml`. Jeśli nadzór ma działać bez pilnowania, ustaw zewnętrzny monitoring
+na adres `/wp-json/winnica/v1/health`.
 
 ## Checklista po migracji
 
@@ -163,7 +165,9 @@ monitoringu hostingu; nierozstrzygnięty zostawia fałszywe poczucie nadzoru.
 - `WP_ENVIRONMENT_TYPE=production`, `blog_public=1`,
 - `home`, `siteurl`, canonicale, sitemap i schema używają docelowego HTTPS,
 - migracja adresów zakończyła się przebiegiem kontrolnym bez trafień,
-- `/wp-content/debug.log` zwraca 403/404,
+- `/wp-content/debug.log`, `/wp-content/uploads/` i `/readme.html` zwracają 403/404,
+- `/?author=1` zwraca 404,
+- treść polityki prywatności w panelu zgadza się z `setup/privacy-policy.html`,
 - wtyczka `timber-library` **nie** jest wgrana ani aktywna,
 - aktywna jest tylko wtyczka ACF, nic nie cache'uje stron przed PHP,
 - endpoint `/wp-json/winnica/v1/health` zwraca `{"status":"ok"}`,
