@@ -39,6 +39,12 @@ const WINNICA_CONTACT_WINDOW          = 15 * MINUTE_IN_SECONDS;
  */
 const WINNICA_CONTACT_TOKEN_TTL = 10 * HOUR_IN_SECONDS;
 
+/**
+ * Messages hold personal data, so they do not stay forever. The privacy policy
+ * (setup/privacy-policy.html) states the same period.
+ */
+const WINNICA_MESSAGE_RETENTION_MONTHS = 12;
+
 function winnica_message_capabilities(): array
 {
     return [
@@ -481,6 +487,36 @@ add_action('pre_get_posts', function (WP_Query $query): void {
         $query->set('meta_value', $status);
     }
 });
+
+/**
+ * Move messages past the retention period to the trash, which WordPress empties
+ * after 30 days. A booking stays until its visit date has passed.
+ */
+function winnica_trash_expired_messages(): void
+{
+    $messages = get_posts([
+        'post_type'      => 'winnica_message',
+        'post_status'    => 'private',
+        'posts_per_page' => 100,
+        'orderby'        => 'date',
+        'order'          => 'ASC',
+        'fields'         => 'ids',
+        'date_query'     => [['before' => WINNICA_MESSAGE_RETENTION_MONTHS . ' months ago']],
+        'meta_query'     => [
+            'relation' => 'OR',
+            ['key' => '_contact_date', 'compare' => 'NOT EXISTS'],
+            // Dates are stored as Y-m-d or '', so they compare correctly as text.
+            ['key' => '_contact_date', 'value' => wp_date('Y-m-d'), 'compare' => '<'],
+        ],
+    ]);
+
+    foreach ($messages as $message_id) {
+        wp_trash_post($message_id);
+    }
+}
+
+// WordPress runs this event once a day to empty the trash.
+add_action('wp_scheduled_delete', 'winnica_trash_expired_messages');
 
 add_action('wp_dashboard_setup', function (): void {
     if (!current_user_can('edit_winnica_messages')) {
