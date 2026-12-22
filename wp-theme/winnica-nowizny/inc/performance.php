@@ -15,6 +15,8 @@ add_filter('script_loader_tag', function (string $tag, string $handle) {
 add_action('after_setup_theme', function () {
     add_theme_support('wp-block-styles');
     remove_action('wp_head', 'wp_generator');
+    // Feeds print the version through this filter, not through wp_head.
+    add_filter('the_generator', '__return_empty_string');
     remove_action('wp_head', 'wlwmanifest_link');
     remove_action('wp_head', 'rsd_link');
     remove_action('wp_head', 'wp_shortlink_wp_head');

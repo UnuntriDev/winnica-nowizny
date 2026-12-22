@@ -8,10 +8,21 @@
 # PONIZEJ bloku "# BEGIN WordPress ... # END WordPress". WordPress nadpisuje
 # swoj blok przy kazdym zapisie permalinkow i skasowalby to, co stoi w srodku.
 #
-# Po wgraniu sprawdz, ze /wp-content/debug.log zwraca 403 albo 404.
+# Po wgraniu sprawdz, ze /wp-content/debug.log, /wp-content/uploads/ i
+# /readme.html zwracaja 403 albo 404.
 
 # Serwer nie musi ogłaszać swojej wersji.
 ServerSignature Off
+
+# Katalog bez pliku index nie moze pokazywac listy swoich plikow. Jesli po
+# wklejeniu strona zwraca blad 500, hosting nie pozwala na Options w .htaccess:
+# usun te linie i wylacz listowanie katalogow w panelu.
+Options -Indexes
+
+# Pliki z instalacji WordPressa, ktore podaja jego wersje.
+<FilesMatch "^(readme\.html|license\.txt|licencja\.txt)$">
+    Require all denied
+</FilesMatch>
 
 <IfModule mod_headers.c>
     Header always unset X-Powered-By

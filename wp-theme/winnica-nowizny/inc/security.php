@@ -23,6 +23,35 @@ add_filter('rest_endpoints', function (array $endpoints): array {
     return $endpoints;
 });
 
+/**
+ * Author archives, the user sitemap, feeds and oEmbed can print the login name. The site
+ * has no articles by named authors, so visitors lose nothing. Priority 1 runs
+ * before redirect_canonical(), which would answer /?author=1 with the login name.
+ */
+add_action('template_redirect', function (): void {
+    if (!is_author() && !isset($_GET['author'])) {
+        return;
+    }
+
+    global $wp_query;
+    $wp_query->set_404();
+    status_header(404);
+    nocache_headers();
+}, 1);
+// An empty user list answers 404. Removing the whole provider would make WordPress
+// serve the front page under the sitemap address.
+add_filter('wp_sitemaps_users_query_args', function (array $args): array {
+    $args['include'] = [0];
+    return $args;
+});
+add_filter('the_author', function ($name) {
+    return is_feed() ? get_bloginfo('name') : $name;
+});
+add_filter('oembed_response_data', function (array $data): array {
+    unset($data['author_name'], $data['author_url']);
+    return $data;
+});
+
 add_filter('login_errors', function (): string {
     return 'Nieprawidłowe dane logowania.';
 });
