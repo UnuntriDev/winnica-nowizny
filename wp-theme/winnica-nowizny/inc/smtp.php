@@ -81,6 +81,20 @@ add_action('wp_mail_succeeded', function (): void {
 });
 
 add_action('admin_notices', function (): void {
+    $error = get_option('winnica_last_mail_error');
+    if (!is_array($error) || !current_user_can('edit_winnica_messages')) {
+        return;
+    }
+
+    printf(
+        '<div class="notice notice-error"><p><strong>Winnica Nowizny:</strong> ostatni e-mail ze strony nie został wysłany (%s). Sprawdź, czy w <a href="%s">panelu wiadomości</a> nie czeka zapytanie bez powiadomienia. Błąd: <code>%s</code></p></div>',
+        esc_html(wp_date('d.m.Y H:i', (int) ($error['time'] ?? 0))),
+        esc_url(admin_url('edit.php?post_type=winnica_message')),
+        esc_html((string) ($error['message'] ?? ''))
+    );
+});
+
+add_action('admin_notices', function (): void {
     if (!current_user_can('manage_options') || winnica_smtp_is_configured()) {
         return;
     }

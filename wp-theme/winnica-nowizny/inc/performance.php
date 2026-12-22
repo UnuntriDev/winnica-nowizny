@@ -15,6 +15,8 @@ add_filter('script_loader_tag', function (string $tag, string $handle) {
 add_action('after_setup_theme', function () {
     add_theme_support('wp-block-styles');
     remove_action('wp_head', 'wp_generator');
+    // Feeds print the version through this filter, not through wp_head.
+    add_filter('the_generator', '__return_empty_string');
     remove_action('wp_head', 'wlwmanifest_link');
     remove_action('wp_head', 'rsd_link');
     remove_action('wp_head', 'wp_shortlink_wp_head');
@@ -185,8 +187,8 @@ add_action('template_redirect', function (): void {
         if (http_response_code() === 200 && $html !== '') {
             // A cold render costs ~1.9s against ~0.6s warm, and every expiry made one
             // visitor pay it. Editing flushes the cache anyway (save_post,
-            // customize_save_after), so the TTL is only a backstop. Keep it below the
-            // 2-hour form token validity window in winnica_contact_token_is_valid().
+            // customize_save_after), so the TTL is only a backstop. Keep it well below
+            // WINNICA_CONTACT_TOKEN_TTL: the cached page carries the form token.
             $key = winnica_page_cache_key();
             set_transient($key, $html, HOUR_IN_SECONDS);
             winnica_register_page_cache_key($key);

@@ -31,6 +31,20 @@ const WINNICA_CONTACT_MAX_SUBMISSIONS = 4;
 const WINNICA_CONTACT_MAX_REQUESTS    = 20;
 const WINNICA_CONTACT_WINDOW          = 15 * MINUTE_IN_SECONDS;
 
+/**
+ * How long a rendered form can be submitted. The front page is cached for up to
+ * an hour with the token inside, so the visitor gets this minus that hour. It
+ * stays below the shortest life of a WordPress nonce (12 hours), so the token,
+ * not the nonce, is what decides.
+ */
+const WINNICA_CONTACT_TOKEN_TTL = 10 * HOUR_IN_SECONDS;
+
+/**
+ * Messages hold personal data, so they do not stay forever. The privacy policy
+ * (setup/privacy-policy.html) states the same period.
+ */
+const WINNICA_MESSAGE_RETENTION_MONTHS = 12;
+
 function winnica_message_capabilities(): array
 {
     return [
@@ -116,7 +130,7 @@ function winnica_contact_token_is_valid(string $token): bool
     // anyone submits it is already minutes old and the "filled in too fast" test
     // could never fire. What is left is a replay window plus the signature; the
     // honeypot, the nonce and the rate limit carry the anti-spam work.
-    return $age >= 0 && $age <= 7200 && hash_equals($expected, $parts[1]);
+    return $age >= 0 && $age <= WINNICA_CONTACT_TOKEN_TTL && hash_equals($expected, $parts[1]);
 }
 
 function winnica_contact_fingerprint(): string
@@ -215,28 +229,8 @@ function winnica_handle_contact_form(): void
     // cannot keep pushing the expiry forward and lock an address out for good.
     set_transient($request_key, $requests + 1, WINNICA_CONTACT_WINDOW);
 
-    if (
-        !isset($_POST['winnica_contact_nonce'])
-        || !wp_verify_nonce(
-            sanitize_text_field(wp_unslash($_POST['winnica_contact_nonce'])),
-            'winnica_contact'
-        )
-    ) {
-        winnica_contact_redirect('security');
-    }
-
     if (!empty($_POST['website'])) {
         winnica_contact_redirect('success');
-    }
-
-    $started = sanitize_text_field(wp_unslash($_POST['contact_started'] ?? ''));
-    if (!winnica_contact_token_is_valid($started)) {
-        winnica_contact_redirect('security');
-    }
-
-    $attempts = (int) get_transient($rate_key);
-    if ($attempts >= WINNICA_CONTACT_MAX_SUBMISSIONS) {
-        winnica_contact_redirect('rate_limit');
     }
 
     $name = sanitize_text_field(wp_unslash($_POST['contact_name'] ?? ''));
@@ -262,6 +256,31 @@ function winnica_handle_contact_form(): void
         'inne'       => 'Inne pytanie',
     ];
 
+    $values = [
+        'name'    => $name,
+        'email'   => $email_input,
+        'phone'   => $phone,
+        'date'    => $date_input,
+        'guests'  => $guests,
+        'topic'   => isset($topics[$topic]) ? $topic : '',
+        'message' => $message,
+        'consent' => $consent,
+    ];
+
+    // A tab left open too long fails here with a complete message in it. The
+    // typed values go back into the form, which is rendered with a new nonce and
+    // token, so sending it again is one click.
+    $started = sanitize_text_field(wp_unslash($_POST['contact_started'] ?? ''));
+    $nonce   = sanitize_text_field(wp_unslash($_POST['winnica_contact_nonce'] ?? ''));
+    if (!wp_verify_nonce($nonce, 'winnica_contact') || !winnica_contact_token_is_valid($started)) {
+        winnica_contact_redirect('security', ['values' => $values, 'errors' => []]);
+    }
+
+    $attempts = (int) get_transient($rate_key);
+    if ($attempts >= WINNICA_CONTACT_MAX_SUBMISSIONS) {
+        winnica_contact_redirect('rate_limit', ['values' => $values, 'errors' => []]);
+    }
+
     $url_count = preg_match_all('~https?://|www\.~iu', $message);
 
     $errors = [];
@@ -273,7 +292,6 @@ function winnica_handle_contact_form(): void
     }
     if (!isset($topics[$topic])) {
         $errors[] = 'topic';
-        $topic = '';
     }
     if (mb_strlen($message) < 10 || mb_strlen($message) > 4000 || $url_count > 2) {
         $errors[] = 'message';
@@ -301,19 +319,7 @@ function winnica_handle_contact_form(): void
 
     if ($errors) {
         winnica_contact_redirect('validation', [
-            'values' => [
-                'name'    => $name,
-                'email'   => $email_input,
-                'phone'   => $phone,
-                'date'    => $date_input,
-                'guests'  => $guests,
-                'topic'   => $topic,
-                'message' => $message,
-                'consent' => $consent,
-                // Reuse the original timestamp token so correcting a typo does not
-                // trip the "form filled in too fast" guard all over again.
-                'started' => $started,
-            ],
+            'values' => $values,
             'errors' => $errors,
         ]);
     }
@@ -435,6 +441,7 @@ add_filter('manage_winnica_message_posts_columns', function (array $columns): ar
         'title'          => 'Wiadomość',
         'contact_status' => 'Status',
         'contact_data'   => 'Kontakt',
+        'contact_mail'   => 'Powiadomienie',
         'date'           => 'Data',
     ];
 });
@@ -450,6 +457,11 @@ add_action('manage_winnica_message_posts_custom_column', function (string $colum
         if ($phone) {
             echo '<br>' . esc_html($phone);
         }
+    }
+    if ($column === 'contact_mail') {
+        echo get_post_meta($post_id, '_contact_email_sent', true) === '1'
+            ? 'wysłane'
+            : '<strong>niewysłane</strong>';
     }
 }, 10, 2);
 
@@ -475,6 +487,36 @@ add_action('pre_get_posts', function (WP_Query $query): void {
         $query->set('meta_value', $status);
     }
 });
+
+/**
+ * Move messages past the retention period to the trash, which WordPress empties
+ * after 30 days. A booking stays until its visit date has passed.
+ */
+function winnica_trash_expired_messages(): void
+{
+    $messages = get_posts([
+        'post_type'      => 'winnica_message',
+        'post_status'    => 'private',
+        'posts_per_page' => 100,
+        'orderby'        => 'date',
+        'order'          => 'ASC',
+        'fields'         => 'ids',
+        'date_query'     => [['before' => WINNICA_MESSAGE_RETENTION_MONTHS . ' months ago']],
+        'meta_query'     => [
+            'relation' => 'OR',
+            ['key' => '_contact_date', 'compare' => 'NOT EXISTS'],
+            // Dates are stored as Y-m-d or '', so they compare correctly as text.
+            ['key' => '_contact_date', 'value' => wp_date('Y-m-d'), 'compare' => '<'],
+        ],
+    ]);
+
+    foreach ($messages as $message_id) {
+        wp_trash_post($message_id);
+    }
+}
+
+// WordPress runs this event once a day to empty the trash.
+add_action('wp_scheduled_delete', 'winnica_trash_expired_messages');
 
 add_action('wp_dashboard_setup', function (): void {
     if (!current_user_can('edit_winnica_messages')) {
