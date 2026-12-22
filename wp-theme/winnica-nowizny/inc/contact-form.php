@@ -31,6 +31,14 @@ const WINNICA_CONTACT_MAX_SUBMISSIONS = 4;
 const WINNICA_CONTACT_MAX_REQUESTS    = 20;
 const WINNICA_CONTACT_WINDOW          = 15 * MINUTE_IN_SECONDS;
 
+/**
+ * How long a rendered form can be submitted. The front page is cached for up to
+ * an hour with the token inside, so the visitor gets this minus that hour. It
+ * stays below the shortest life of a WordPress nonce (12 hours), so the token,
+ * not the nonce, is what decides.
+ */
+const WINNICA_CONTACT_TOKEN_TTL = 10 * HOUR_IN_SECONDS;
+
 function winnica_message_capabilities(): array
 {
     return [
@@ -116,7 +124,7 @@ function winnica_contact_token_is_valid(string $token): bool
     // anyone submits it is already minutes old and the "filled in too fast" test
     // could never fire. What is left is a replay window plus the signature; the
     // honeypot, the nonce and the rate limit carry the anti-spam work.
-    return $age >= 0 && $age <= 7200 && hash_equals($expected, $parts[1]);
+    return $age >= 0 && $age <= WINNICA_CONTACT_TOKEN_TTL && hash_equals($expected, $parts[1]);
 }
 
 function winnica_contact_fingerprint(): string
@@ -215,28 +223,8 @@ function winnica_handle_contact_form(): void
     // cannot keep pushing the expiry forward and lock an address out for good.
     set_transient($request_key, $requests + 1, WINNICA_CONTACT_WINDOW);
 
-    if (
-        !isset($_POST['winnica_contact_nonce'])
-        || !wp_verify_nonce(
-            sanitize_text_field(wp_unslash($_POST['winnica_contact_nonce'])),
-            'winnica_contact'
-        )
-    ) {
-        winnica_contact_redirect('security');
-    }
-
     if (!empty($_POST['website'])) {
         winnica_contact_redirect('success');
-    }
-
-    $started = sanitize_text_field(wp_unslash($_POST['contact_started'] ?? ''));
-    if (!winnica_contact_token_is_valid($started)) {
-        winnica_contact_redirect('security');
-    }
-
-    $attempts = (int) get_transient($rate_key);
-    if ($attempts >= WINNICA_CONTACT_MAX_SUBMISSIONS) {
-        winnica_contact_redirect('rate_limit');
     }
 
     $name = sanitize_text_field(wp_unslash($_POST['contact_name'] ?? ''));
@@ -262,6 +250,31 @@ function winnica_handle_contact_form(): void
         'inne'       => 'Inne pytanie',
     ];
 
+    $values = [
+        'name'    => $name,
+        'email'   => $email_input,
+        'phone'   => $phone,
+        'date'    => $date_input,
+        'guests'  => $guests,
+        'topic'   => isset($topics[$topic]) ? $topic : '',
+        'message' => $message,
+        'consent' => $consent,
+    ];
+
+    // A tab left open too long fails here with a complete message in it. The
+    // typed values go back into the form, which is rendered with a new nonce and
+    // token, so sending it again is one click.
+    $started = sanitize_text_field(wp_unslash($_POST['contact_started'] ?? ''));
+    $nonce   = sanitize_text_field(wp_unslash($_POST['winnica_contact_nonce'] ?? ''));
+    if (!wp_verify_nonce($nonce, 'winnica_contact') || !winnica_contact_token_is_valid($started)) {
+        winnica_contact_redirect('security', ['values' => $values, 'errors' => []]);
+    }
+
+    $attempts = (int) get_transient($rate_key);
+    if ($attempts >= WINNICA_CONTACT_MAX_SUBMISSIONS) {
+        winnica_contact_redirect('rate_limit', ['values' => $values, 'errors' => []]);
+    }
+
     $url_count = preg_match_all('~https?://|www\.~iu', $message);
 
     $errors = [];
@@ -273,7 +286,6 @@ function winnica_handle_contact_form(): void
     }
     if (!isset($topics[$topic])) {
         $errors[] = 'topic';
-        $topic = '';
     }
     if (mb_strlen($message) < 10 || mb_strlen($message) > 4000 || $url_count > 2) {
         $errors[] = 'message';
@@ -301,19 +313,7 @@ function winnica_handle_contact_form(): void
 
     if ($errors) {
         winnica_contact_redirect('validation', [
-            'values' => [
-                'name'    => $name,
-                'email'   => $email_input,
-                'phone'   => $phone,
-                'date'    => $date_input,
-                'guests'  => $guests,
-                'topic'   => $topic,
-                'message' => $message,
-                'consent' => $consent,
-                // Reuse the original timestamp token so correcting a typo does not
-                // trip the "form filled in too fast" guard all over again.
-                'started' => $started,
-            ],
+            'values' => $values,
             'errors' => $errors,
         ]);
     }

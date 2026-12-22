@@ -114,6 +114,23 @@ assert.doesNotMatch(invalidPage, /value="" onfocus="window\.__auditXss=1"/, 'res
 assert.match(invalidPage, /class="form-field-error/, 'invalid fields should have field-level errors');
 assert.match(invalidPage, /aria-describedby="[^"]*contact-email-error/, 'field errors should be connected with ARIA');
 
+// A form left open past the token lifetime must come back with its content.
+const staleBody = new URLSearchParams(invalidBody);
+staleBody.set('contact_started', '1.expired');
+staleBody.set('contact_name', 'Jan Testowy');
+staleBody.set('contact_message', 'Ta treść nie może zniknąć.');
+const staleResponse = await fetch(formAction.replaceAll('&amp;', '&'), {
+  method: 'POST',
+  headers: { 'content-type': 'application/x-www-form-urlencoded' },
+  body: staleBody,
+  redirect: 'follow',
+});
+assert.match(staleResponse.url, /[?&]contact=security\b/, 'expired form should be rejected');
+const stalePage = await staleResponse.text();
+assert.match(stalePage, /value="Jan Testowy"/, 'expired form should keep the typed name');
+assert.match(stalePage, /Ta treść nie może zniknąć\./, 'expired form should keep the typed message');
+assert.doesNotMatch(stalePage, /value="1\.expired"/, 'expired form should come back with a new token');
+
 const healthResponse = await fetch(`${baseUrl}/wp-json/winnica/v1/health`);
 assert.equal(healthResponse.status, 200, 'health endpoint should return 200');
 const health = await healthResponse.json();

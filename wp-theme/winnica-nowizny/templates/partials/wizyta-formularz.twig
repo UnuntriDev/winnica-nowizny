@@ -33,8 +33,8 @@
           <path d="M12 9v5M12 17.5v.1"></path>
         </svg>
         <span class="form-notice-copy">
-          <strong>Sprawdź formularz</strong>
-          <span>{% if errs %}Popraw zaznaczone pola. Pozostałe dane zostały zachowane.{% else %}Sprawdź wymagane pola i spróbuj ponownie.{% endif %}</span>
+          <strong>{% if contact_status == 'security' %}Wyślij formularz jeszcze raz{% else %}Sprawdź formularz{% endif %}</strong>
+          <span>{% if contact_status == 'security' %}Strona była otwarta zbyt długo i wiadomość nie została wysłana.{% if old %} Wpisane dane zostały zachowane.{% endif %}{% elseif errs %}Popraw zaznaczone pola. Pozostałe dane zostały zachowane.{% else %}Sprawdź wymagane pola i spróbuj ponownie.{% endif %}</span>
         </span>
       </div>
     {% elseif contact_status == 'rate_limit' %}
@@ -63,7 +63,7 @@
 
     <form class="contact-form" action="{{ function('esc_url', function('admin_url', 'admin-post.php')) }}" method="post">
       <input type="hidden" name="action" value="winnica_contact">
-      <input type="hidden" name="contact_started" value="{{ old.started | default(function('winnica_contact_token')) }}">
+      <input type="hidden" name="contact_started" value="{{ function('winnica_contact_token') }}">
       {{ function('wp_nonce_field', 'winnica_contact', 'winnica_contact_nonce', true, false) | raw }}
 
       <div class="form-honeypot" aria-hidden="true">
