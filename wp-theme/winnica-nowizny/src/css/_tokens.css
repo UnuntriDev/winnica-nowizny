@@ -1,7 +1,6 @@
 :root {
-  /* Colors — Earth palette */
+  /* Colors */
   --c-parchment: #F9F6F1;
-  --c-parchment-warm: #f0eae0;
   --c-stone: #e6e3da;
   --c-parchment-mid: #e8e0d4;
   --c-earth-dark: #2a2118;
@@ -19,7 +18,7 @@
   --c-focus-ring: #f7dfb6;
   --c-focus-contrast: #1a1510;
 
-  /* Type scale — Major Third (1.250) */
+  /* Type scale, ratio 1.250 */
   --fs-xs: 0.64rem;     /* 10.24px */
   --fs-label: 0.6875rem; /* 11px    */
   --fs-sm: 0.8rem;      /* 12.8px  */
@@ -41,7 +40,7 @@
   --ff-display: 'Cormorant Garamond', serif;
   --ff-body: 'Source Sans 3', sans-serif;
 
-  /* Spacing — 8px base */
+  /* Spacing, 8px base */
   --sp-1: 0.5rem;   /* 8px   */
   --sp-2: 1rem;     /* 16px  */
   --sp-3: 1.5rem;   /* 24px  */
@@ -50,7 +49,6 @@
   --sp-6: 3rem;     /* 48px  */
   --sp-7: 4rem;     /* 64px  */
   --sp-8: 5rem;     /* 80px  */
-  --sp-10: 7.5rem;  /* 120px */
   --sp-12: 8.75rem; /* 140px */
 
   /* Layout */
